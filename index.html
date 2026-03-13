@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent Transparency NL</title>
+
+<style>
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+background:#f4f6fb;
+color:#222;
+}
+
+header{
+background:#0f172a;
+color:white;
+padding:20px;
+}
+
+header h1{
+margin:0;
+}
+
+nav{
+margin-top:10px;
+}
+
+nav a{
+color:white;
+margin-right:15px;
+text-decoration:none;
+font-size:14px;
+}
+
+section{
+padding:40px 20px;
+max-width:900px;
+margin:auto;
+}
+
+.hero{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+input{
+display:block;
+padding:10px;
+margin-top:10px;
+width:260px;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:10px 16px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0 3px 8px rgba(0,0,0,0.05);
+}
+
+footer{
+text-align:center;
+padding:30px;
+font-size:13px;
+color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Rent Transparency NL</h1>
+
+<nav>
+<a href="#check">Check Rent</a>
+<a href="#law">Dutch Rent Law</a>
+<a href="#rights">Tenant Rights</a>
+</nav>
+</header>
+
+<section class="hero" id="check">
+
+<h2>Check if your rent in the Netherlands might be too high</h2>
+
+<p>
+This prototype tool helps tenants understand whether their rent may exceed typical ranges.
+</p>
+
+<label>Monthly Rent (€)</label>
+<input id="rent" type="number" placeholder="example: 1200">
+
+<label>Room Size (m²)</label>
+<input id="size" type="number" placeholder="example: 20">
+
+<button onclick="checkRent()">Check My Rent</button>
+
+<p id="result" style="margin-top:20px;font-weight:bold;"></p>
+
+</section>
+
+
+<section id="law">
+
+<div class="card">
+
+<h3>Dutch Rent Regulation</h3>
+
+<p>
+The Netherlands regulates rental prices using the housing points system
+called <b>Woningwaarderingsstelsel (WWS)</b>.
+</p>
+
+<p>
+The number of points determines the maximum legal rent for regulated housing.
+If a property has fewer than roughly 187 points, the rent may be legally capped.
+</p>
+
+</div>
+
+</section>
+
+
+<section id="rights">
+
+<div class="card">
+
+<h3>Your Tenant Rights</h3>
+
+<ul>
+<li>You can request a rent price check from the Huurcommissie.</li>
+<li>If your rent is too high, it may be legally reduced.</li>
+<li>Tenants have the right to transparent rent calculations.</li>
+</ul>
+
+</div>
+
+</section>
+
+
+<footer>
+Rent Transparency NL – educational prototype
+</footer>
+
+
+<script>
+
+function checkRent(){
+
+let rent = document.getElementById("rent").value;
+let size = document.getElementById("size").value;
+
+if(!rent || !size){
+
+document.getElementById("result").innerText =
+"Please enter both rent and room size.";
+
+return;
+
+}
+
+let price = rent / size;
+
+if(price > 50){
+
+document.getElementById("result").innerText =
+"Your rent might be too high. Consider checking with the Huurcommissie.";
+
+}else{
+
+document.getElementById("result").innerText =
+"Your rent appears within a normal range.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
